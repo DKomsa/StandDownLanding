@@ -200,6 +200,28 @@ const MODES=[
   {mode:"Please / Fawn",color:M,icon:"◈",text:"You stay functional by staying useful, agreeable, or needed.",pri:"Boundaries and self-contact."},
   {mode:"Avoidance loop",color:V,icon:"↺",text:"You delay the thing, then guilt makes the thing feel even bigger.",pri:"Lower shame before action."},
 ];
+const PROTECTIVE_MODES=[
+  {title:"Threat sprint", color:A,
+    feels:"Everything is urgent. One message feels dangerous. You keep checking, rewriting, preparing, proving.",
+    generic:"Stress or anxiety",
+    first:"Remove one threat signal before trying to work.",
+    protocol:"Mute one channel for 25 minutes. Send one containment message: “I’m on it, first pass by 16:00.” Then draft only the rough outline."},
+  {title:"Shutdown", color:C,
+    feels:"Your body is heavy. The screen feels far away. You know it matters, but nothing turns on.",
+    generic:"Low motivation",
+    first:"Do not plan yet. Restart the system first.",
+    protocol:"Stand up, drink water, open the file, write one ugly sentence. The goal is not progress. The goal is re-entry."},
+  {title:"Decision lock", color:V,
+    feels:"You can work, but every option feels wrong. You research, compare, restart, and avoid choosing.",
+    generic:"Procrastination",
+    first:"Cut the decision surface.",
+    protocol:"Pick one version for 7 minutes. No new tabs. No better structure. Produce one bad first draft, then reassess."},
+  {title:"Masking mode", color:M,
+    feels:"You reply, show up, sound normal, and keep functioning. Then you crash when nobody sees it.",
+    generic:"You’re doing okay",
+    first:"Protect the recovery budget.",
+    protocol:"Cancel or delay one non-essential input. Put a no-input block after meetings. Do less before the crash, not after."},
+];
 const FAQS=[
   {q:"Is StandDown a trauma diagnosis app?",a:"No. StandDown does not diagnose trauma, PTSD, or any other condition. It helps you understand current patterns and build a wellness-oriented stabilization plan."},
   {q:"Do I have to describe what happened to me?",a:"No. StandDown starts with what is happening now: reactions, loops, body signals, recovery, and daily functioning. Sensitive questions are always optional."},
@@ -443,42 +465,114 @@ export default function App(){
         </div>
       </section>
 
-      {/* WHY GENERIC FAILS */}
+      {/* DIFFERENTIATION — PROTECTIVE MODE ROUTING */}
       <section style={{padding:"72px 24px"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
-          <SLabel color={C}>Why it's different</SLabel>
-          <h2 style={{fontSize:"clamp(24px,4vw,44px)",fontWeight:800,letterSpacing:"-0.03em",marginBottom:12}}>
-            The same advice can help one person<br/>and overload another.
+          <SLabel color={V}>The difference</SLabel>
+          <h2 style={{fontSize:"clamp(26px,4.4vw,46px)",fontWeight:800,letterSpacing:"-0.03em",marginBottom:14,lineHeight:1.1}}>
+            It’s not just how you feel.<br/>
+            <span style={{background:`linear-gradient(135deg,${C} 0%,${V} 100%)`,
+              WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>
+              It’s what your system is trying to protect you from.
+            </span>
           </h2>
-          <p style={{fontSize:16,color:T2,maxWidth:540,lineHeight:1.7,marginBottom:44}}>
-            Self-care is not wrong. But the order matters. If your system is already overloaded, more goals can become more pressure.
+          <p style={{fontSize:16,color:T2,maxWidth:660,lineHeight:1.7,marginBottom:40}}>
+            Two people can look equally stuck: avoiding a task, scrolling, overthinking, going blank. But one is in threat mode, another is shut down, and another is locked by too many choices. Each needs a different first move.
           </p>
-          <div className="two-col" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16}}>
-            <div style={gl({padding:32})}>
-              <div style={{fontSize:11,fontWeight:800,color:T3,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:24}}>Generic self-care</div>
-              {["Start journaling","Build a routine","Meditate daily","Exercise more","Be more disciplined"].map(item=>(
-                <div key={item} style={{display:"flex",alignItems:"center",gap:12,padding:"10px 0",borderBottom:`1px solid ${BD}`}}>
-                  <div style={{width:18,height:18,borderRadius:"50%",background:"rgba(255,255,255,0.04)",border:`1px solid ${BD}`,
-                    display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0}}>
-                    <span style={{fontSize:9,color:T3}}>✕</span>
-                  </div>
-                  <span style={{fontSize:14,color:T3}}>{item}</span>
-                </div>
-              ))}
+
+          {/* Top contrast row */}
+          <div className="two-col" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:18}}>
+            {/* LEFT — Most tools see */}
+            <div style={gl({padding:"24px 26px"})}>
+              <div style={{fontSize:10,fontWeight:800,color:T3,letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:14}}>Most tools see</div>
+              <p style={{fontSize:"clamp(16px,2vw,20px)",fontWeight:600,color:T2,lineHeight:1.4,letterSpacing:"-0.01em",fontStyle:"italic",marginBottom:14}}>
+                “stressed / tired / anxious / procrastinating”
+              </p>
+              <p style={{fontSize:13,color:T3,lineHeight:1.6}}>
+                Then suggest: breathe, journal, plan, track, build a habit.
+              </p>
             </div>
-            <div style={gl({padding:32,borderColor:"rgba(52,211,153,0.14)",boxShadow:"0 0 40px rgba(52,211,153,0.04)"})}>
-              <div style={{fontSize:11,fontWeight:800,color:M,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:24}}>Trauma-informed support</div>
-              {["Check whether the system is in overdrive or shutdown","Reduce threat load first",
-                "Make actions feel safe enough","Use choice, not pressure","Stabilize before processing"].map(item=>(
-                <div key={item} style={{display:"flex",alignItems:"flex-start",gap:12,padding:"10px 0",borderBottom:`1px solid ${BD}`}}>
-                  <div style={{width:18,height:18,borderRadius:"50%",background:`${M}12`,border:`1px solid ${M}28`,
-                    display:"flex",alignItems:"center",justifyContent:"center",flexShrink:0,marginTop:1}}>
-                    <span style={{fontSize:9,color:M}}>✓</span>
-                  </div>
-                  <span style={{fontSize:14,color:T2,lineHeight:1.5}}>{item}</span>
-                </div>
-              ))}
+
+            {/* RIGHT — StandDown looks for (highlighted) */}
+            <div style={gl({padding:"24px 26px",borderColor:`${V}30`,
+              background:`linear-gradient(180deg, ${V}08, ${C}06)`,
+              boxShadow:`0 0 50px ${V}10`})}>
+              <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14}}>
+                <Pip color={V} pulse/>
+                <span style={{fontSize:10,fontWeight:800,color:V,letterSpacing:"0.1em",textTransform:"uppercase"}}>StandDown looks for</span>
+              </div>
+              <p style={{fontSize:"clamp(16px,2vw,20px)",fontWeight:700,color:T1,lineHeight:1.4,letterSpacing:"-0.01em",marginBottom:14}}>
+                which protective mode is running
+              </p>
+              <p style={{fontSize:13,color:T2,lineHeight:1.6}}>
+                Then routes to the first move your system can actually tolerate.
+              </p>
             </div>
+          </div>
+
+          {/* Central scenario card */}
+          <div style={gl({padding:"24px 28px",marginBottom:24,borderColor:`${C}22`,
+            background:`${C}05`})}>
+            <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14}}>
+              <Pip color={C}/>
+              <span style={{fontSize:10,fontWeight:800,color:C,letterSpacing:"0.1em",textTransform:"uppercase"}}>A real moment</span>
+            </div>
+            <p style={{fontSize:"clamp(16px,2.1vw,20px)",color:T1,lineHeight:1.55,fontWeight:500,letterSpacing:"-0.01em"}}>
+              It’s 11:40. You have one important task due today. You open the laptop, switch tabs, reread the brief, check messages, and still don’t start.
+            </p>
+          </div>
+
+          {/* 4 protective mode cards — 2x2 grid */}
+          <div className="two-col" style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:16,marginBottom:36}}>
+            {PROTECTIVE_MODES.map(m=>(
+              <div key={m.title} className="card-hover"
+                style={gl({padding:"26px 28px",borderTop:`2px solid ${m.color}38`,transition:"all 0.22s"})}>
+                {/* Title */}
+                <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:18}}>
+                  <Pip color={m.color} pulse/>
+                  <span style={{fontSize:11,fontWeight:800,color:m.color,letterSpacing:"0.09em",textTransform:"uppercase"}}>{m.title}</span>
+                </div>
+
+                {/* When it feels like */}
+                <div style={{marginBottom:16}}>
+                  <div style={{fontSize:10,fontWeight:800,color:T3,letterSpacing:"0.09em",textTransform:"uppercase",marginBottom:6}}>When it feels like</div>
+                  <p style={{fontSize:14,color:T2,lineHeight:1.65}}>{m.feels}</p>
+                </div>
+
+                {/* Generic label */}
+                <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:18,
+                  padding:"8px 12px",background:"rgba(255,255,255,0.025)",border:`1px solid ${BD}`,borderRadius:8}}>
+                  <span style={{fontSize:10,fontWeight:800,color:T3,letterSpacing:"0.07em",textTransform:"uppercase",flexShrink:0}}>Generic label</span>
+                  <span style={{fontSize:13,color:T3,fontStyle:"italic"}}>“{m.generic}”</span>
+                </div>
+
+                {/* StandDown first move */}
+                <div style={{borderTop:`1px solid ${BD}`,paddingTop:16,marginBottom:14}}>
+                  <div style={{fontSize:10,fontWeight:800,color:m.color,letterSpacing:"0.09em",textTransform:"uppercase",marginBottom:6}}>StandDown first move</div>
+                  <p style={{fontSize:15,color:m.color,fontWeight:700,lineHeight:1.4,letterSpacing:"-0.01em"}}>{m.first}</p>
+                </div>
+
+                {/* Protocol */}
+                <div style={{borderTop:`1px solid ${BD}`,paddingTop:14}}>
+                  <div style={{fontSize:10,fontWeight:800,color:T3,letterSpacing:"0.09em",textTransform:"uppercase",marginBottom:6}}>Protocol</div>
+                  <p style={{fontSize:13,color:T2,lineHeight:1.65}}>{m.protocol}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom punchline */}
+          <div style={{textAlign:"center",marginTop:8}}>
+            <p style={{fontSize:"clamp(20px,3vw,32px)",fontWeight:800,letterSpacing:"-0.025em",lineHeight:1.18,marginBottom:14,color:T1}}>
+              The problem is not always discipline.<br/>
+              <span style={{background:`linear-gradient(135deg,${C} 0%,${V} 100%)`,
+                WebkitBackgroundClip:"text",WebkitTextFillColor:"transparent",backgroundClip:"text"}}>
+                Sometimes the next step is wrong for the mode you’re in.
+              </span>
+            </p>
+            <p style={{fontSize:15,color:T2,lineHeight:1.7,maxWidth:580,margin:"0 auto"}}>
+              StandDown helps identify the mode first, so the next move is small enough to work.
+            </p>
           </div>
         </div>
       </section>
