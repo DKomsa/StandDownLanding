@@ -11,7 +11,21 @@
       "Bash(npm run *)",
       "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:5173)",
       "Bash(curl -s http://localhost:5173/src/App.jsx)",
-      "Bash(curl -s http://localhost:5173)"
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(export PATH=\"$PATH:/usr/local/bin\")",
+      "Bash(git -C /Users/daniilkomsa/Documents/StandDownLanding status)",
+      "Bash(node -e \"require\\('playwright'\\)\")",
+      "Bash(node -e \"require\\('puppeteer'\\)\")",
+      "mcp__Claude_Preview__preview_start",
+      "mcp__Claude_in_Chrome__tabs_context_mcp",
+      "Bash(npx --yes playwright --version)",
+      "Bash(npx playwright *)",
+      "Bash(node --experimental-vm-modules review-screenshots/capture.mjs)",
+      "Bash(node review-screenshots/capture.mjs)",
+      "Bash(git -C /Users/daniilkomsa/Documents/StandDownLanding diff package.json)",
+      "Bash(git add *)",
+      "Bash(gh auth *)",
+      "Bash(git -C /Users/daniilkomsa/Documents/StandDownLanding config --list)"
     ]
   }
 }
